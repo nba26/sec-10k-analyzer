@@ -2,6 +2,8 @@
 
 Retrieval-augmented analysis of SEC annual reports. Pulls a company's most recent 10-K from EDGAR, splits it into its statutory items, embeds it locally, and answers questions using only what the filing says.
 
+**Result:** on an 80-question test set covering four companies, it answered 93% of the 68 answerable questions correctly (up from 79% with plain vector search) and declined all 12 it should refuse. [How it was measured](#evaluation)
+
 ## Demo
 
 ![Answer to "What are Apple's main risk factors?" citing Item 1A](images/answer_with_citations.png)
@@ -39,7 +41,7 @@ Retrieval-augmented analysis of SEC annual reports. Pulls a company's most recen
 ## Setup
 
 ```bash
-git clone <repo> && cd sec-financial-analyzer
+git clone https://github.com/nba26/sec-10k-analyzer.git && cd sec-10k-analyzer
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env      # then fill in your keys
@@ -172,3 +174,7 @@ test_parsing.py   Multi-ticker parser validation
 test_segmentation.py  Synthetic filings for the segmentation rules
 
 ```
+
+## License
+
+[MIT](LICENSE)
